@@ -3,26 +3,26 @@ import '../models/recipe.dart';
 
 class DetailsScreen extends StatelessWidget {
   final Recipe recipe;
-
   const DetailsScreen({super.key, required this.recipe});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(recipe.name),
-      ),
-
+      appBar: AppBar(title: Text(recipe.name)),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            Image.asset(
-              recipe.imagePath,
-              height: 220,
-              width: double.infinity,
-              fit: BoxFit.cover,
+            // Hero image
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                recipe.imagePath,
+                height: 220,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
 
             const SizedBox(height: 20),
@@ -31,10 +31,7 @@ class DetailsScreen extends StatelessWidget {
               padding: EdgeInsets.all(10),
               child: Text(
                 "Ingredients",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
 
@@ -51,10 +48,7 @@ class DetailsScreen extends StatelessWidget {
               padding: EdgeInsets.all(10),
               child: Text(
                 "Instructions",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
 
